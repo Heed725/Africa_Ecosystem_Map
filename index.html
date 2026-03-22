@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Terrestrial Ecoregions — Layer Description</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    --qgis-bg: #f8f8f5;
+    --qgis-panel: #ffffff;
+    --qgis-border: #d4d0c8;
+    --qgis-title-bg: #4a6741;
+    --qgis-title-fg: #f0f4ed;
+    --qgis-header-bg: #e8e4da;
+    --qgis-text: #2c2c2c;
+    --qgis-muted: #6b6b60;
+    --qgis-link: #2e6b3a;
+    --qgis-accent: #5a8a5e;
+    --qgis-section-bar: #3c5a34;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--qgis-text);
+    background: var(--qgis-bg);
+    padding: 0;
+  }
+
+  .qgis-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    border: 1px solid var(--qgis-border);
+    background: var(--qgis-panel);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .layer-title-bar {
+    background: var(--qgis-title-bg);
+    color: var(--qgis-title-fg);
+    padding: 18px 28px 16px;
+    border-bottom: 3px solid #2e4a28;
+  }
+  .layer-title-bar h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+  .layer-title-bar .layer-subtitle {
+    font-size: 12px;
+    opacity: 0.82;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    background: var(--qgis-header-bg);
+    border-bottom: 1px solid var(--qgis-border);
+    font-size: 11.5px;
+    color: var(--qgis-muted);
+  }
+  .meta-strip .meta-item {
+    padding: 8px 20px;
+    border-right: 1px solid var(--qgis-border);
+  }
+  .meta-strip .meta-item:last-child { border-right: none; }
+  .meta-strip .meta-label { font-weight: 600; color: var(--qgis-text); }
+
+  .layer-content {
+    padding: 24px 28px 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--qgis-section-bar);
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-header .section-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--qgis-section-bar);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .section-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--qgis-section-bar);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  .eco {
+    display: inline;
+    padding: 1px 7px 2px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+    border: 1px solid rgba(0,0,0,0.12);
+    line-height: 1.9;
+  }
+
+  .subsection {
+    margin: 16px 0 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--qgis-accent);
+  }
+
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 12.5px;
+  }
+  .field-table th {
+    background: var(--qgis-header-bg);
+    text-align: left;
+    padding: 7px 12px;
+    border: 1px solid var(--qgis-border);
+    font-weight: 600;
+    color: var(--qgis-muted);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+  }
+  .field-table td {
+    padding: 6px 12px;
+    border: 1px solid var(--qgis-border);
+    vertical-align: top;
+  }
+  .field-table tr:nth-child(even) td { background: #fafaf7; }
+  .field-table .fname {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: var(--qgis-link);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .stat-card {
+    background: var(--qgis-bg);
+    border: 1px solid var(--qgis-border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-card .stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--qgis-section-bar);
+    line-height: 1.1;
+  }
+  .stat-card .stat-label {
+    font-size: 10.5px;
+    color: var(--qgis-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-top: 3px;
+  }
+
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 14px;
+  }
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--qgis-muted);
+  }
+  .legend-chip .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.15);
+    flex-shrink: 0;
+  }
+
+  .layer-footer {
+    background: var(--qgis-header-bg);
+    border-top: 1px solid var(--qgis-border);
+    padding: 12px 28px;
+    font-size: 11px;
+    color: var(--qgis-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .note-box {
+    background: #f0f4ed;
+    border-left: 4px solid var(--qgis-accent);
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 12.5px;
+    color: #3a5030;
+    border-radius: 0 4px 4px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="qgis-wrapper">
+  <div class="layer-title-bar">
+    <h1>Africa Terrestrial Ecoregions</h1>
+    <div class="layer-subtitle">Categorised vector layer &middot; WWF Terrestrial Ecoregions of the World — Africa subset</div>
+  </div>
+
+  <div class="meta-strip">
+    <div class="meta-item"><span class="meta-label">Geometry:</span> Polygon</div>
+    <div class="meta-item"><span class="meta-label">Features:</span> 123 ecoregions</div>
+    <div class="meta-item"><span class="meta-label">CRS:</span> EPSG:4326 (WGS 84)</div>
+    <div class="meta-item"><span class="meta-label">Renderer:</span> Categorised on ECO_NAME</div>
+  </div>
+
+  <div class="layer-content">
+    <div class="section-header">
+      <div class="section-icon">1</div>
+      <h2>Overview</h2>
+    </div>
+
+    <p>
+      This dataset delineates <strong>123 distinct terrestrial ecoregions</strong> across the African continent and its associated islands, derived from the WWF Terrestrial Ecoregions of the World classification. Each polygon is symbolised by <strong>ECO_NAME</strong> with colours preserved from the original ECO_SYM rendering. Africa's ecological tapestry ranges from the hyper-arid
+      <span class="eco" style="background:rgba(255,227,224,0.7); color:#5a2a20;">Sahara desert</span>
+      spanning nearly the entire northern third of the continent, to the immense equatorial rainforests of the
+      <span class="eco" style="background:rgba(0,204,0,0.35); color:#004d00;">Central Congolian lowland forests</span>,
+      and from coastal
+      <span class="eco" style="background:rgba(255,0,255,0.3); color:#6b006b;">East African mangroves</span>
+      to the fire-maintained
+      <span class="eco" style="background:rgba(204,178,0,0.35); color:#4a3f00;">Eastern Miombo woodlands</span>
+      of the southeast.
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">123</div><div class="stat-label">Ecoregions</div></div>
+      <div class="stat-card"><div class="stat-num">34</div><div class="stat-label">Forest types</div></div>
+      <div class="stat-card"><div class="stat-num">22</div><div class="stat-label">Woodland types</div></div>
+      <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Desert types</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Mangrove systems</div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-icon">2</div>
+      <h2>Major Biome Groups</h2>
+    </div>
+
+    <p class="subsection">Tropical &amp; Subtropical Moist Broadleaf Forests</p>
+    <p>
+      The great rainforest belt of equatorial Africa encompasses the
+      <span class="eco" style="background:rgba(0,204,0,0.35); color:#004d00;">Central Congolian lowland forests</span>,
+      <span class="eco" style="background:rgba(0,99,0,0.35); color:#fff;">Northeastern Congolian lowland forests</span>,
+      and the
+      <span class="eco" style="background:rgba(0,255,0,0.3); color:#004d00;">Northwestern Congolian lowland forests</span>,
+      forming the second-largest continuous tropical rainforest on Earth. To the west, the
+      <span class="eco" style="background:rgba(127,255,0,0.4); color:#2a4d00;">Atlantic Equatorial coastal forests</span>
+      hug the Gulf of Guinea coastline, while the
+      <span class="eco" style="background:rgba(0,255,127,0.35); color:#004d30;">Cross-Sanaga-Bioko coastal forests</span>
+      bridge the Nigerian-Cameroonian lowlands. In East Africa, the ancient
+      <span class="eco" style="background:rgba(0,255,0,0.3); color:#004d00;">Eastern Arc forests</span>
+      of Tanzania harbour extraordinary endemism on isolated mountain blocks, and the
+      <span class="eco" style="background:rgba(61,178,112,0.4); color:#002a15;">Albertine Rift montane forests</span>
+      line the western arm of the Great Rift Valley. Madagascar contributes its own distinct lineage through the
+      <span class="eco" style="background:rgba(0,204,0,0.35); color:#004d00;">Madagascar lowland forests</span>
+      and
+      <span class="eco" style="background:rgba(127,255,0,0.4); color:#2a4d00;">Madagascar subhumid forests</span>,
+      both of which support lemur communities found nowhere else.
+    </p>
+
+    <p class="subsection">Tropical &amp; Subtropical Grasslands, Savannas &amp; Shrublands</p>
+    <p>
+      Savannas dominate the African landscape. The
+      <span class="eco" style="background:rgba(204,178,0,0.35); color:#4a3f00;">East Sudanian savanna</span>
+      forms a vast east-west corridor south of the Sahel from Ethiopia to Nigeria, while the
+      <span class="eco" style="background:rgba(255,168,0,0.4); color:#5a3000;">West Sudanian savanna</span>
+      mirrors it to the west. Between the savannas and the Congo basin, the
+      <span class="eco" style="background:rgba(173,255,46,0.35); color:#3a5000;">Northern Congolian forest-savanna mosaic</span>
+      creates a broad ecotone of gallery forests within grassland. The iconic
+      <span class="eco" style="background:rgba(178,33,33,0.4); color:#fff;">Serengeti volcanic grasslands</span>
+      of northern Tanzania support the world's largest ungulate migration, while the
+      <span class="eco" style="background:rgba(240,127,127,0.4); color:#4a0000;">Northern Acacia-Commiphora bushlands and thickets</span>
+      of Kenya and Ethiopia form the thorny semi-arid habitat of Maasai pastoralists. In the south, the
+      <span class="eco" style="background:rgba(240,229,140,0.5); color:#4a4500;">Southern Africa bushveld</span>
+      and
+      <span class="eco" style="background:rgba(240,229,140,0.5); color:#4a4500;">Sahelian Acacia savanna</span>
+      anchor large mammal communities including elephant, buffalo, and lion.
+    </p>
+
+    <p class="subsection">Deserts &amp; Xeric Shrublands</p>
+    <p>
+      The
+      <span class="eco" style="background:rgba(255,227,224,0.7); color:#5a2a20;">Sahara desert</span>
+      is the world's largest hot desert, stretching across eleven countries and reaching temperatures above 50&deg;C. Along its southern fringe, the
+      <span class="eco" style="background:rgba(255,250,204,0.7); color:#5a5000;">South Saharan steppe and woodlands</span>
+      grade into the Sahel. In the southwest,
+      <span class="eco" style="background:rgba(255,227,224,0.7); color:#5a2a20;">Namib desert</span>
+      fog-dependent ecosystems along the Atlantic coast host the ancient Welwitschia plant and fog-basking beetles. The
+      <span class="eco" style="background:rgba(255,140,0,0.35); color:#5a3000;">Kalahari xeric savanna</span>
+      of Botswana is technically a fossil desert, now semi-vegetated, while the
+      <span class="eco" style="background:rgba(255,69,0,0.3); color:#fff;">Atlantic coastal desert</span>
+      forms a narrow hyper-arid ribbon along the Mauritanian-Moroccan shore. The
+      <span class="eco" style="background:rgba(255,105,181,0.35); color:#5a0030;">Succulent Karoo</span>
+      of South Africa is the world's only arid biodiversity hotspot, with over 6,000 plant species - 40% endemic.
+    </p>
+
+    <p class="subsection">Miombo &amp; Mopane Woodlands</p>
+    <p>
+      The Miombo biome is Africa's most extensive woodland system. The
+      <span class="eco" style="background:rgba(204,178,0,0.35); color:#4a3f00;">Eastern Miombo woodlands</span>
+      sweep from Tanzania into Mozambique, the
+      <span class="eco" style="background:rgba(209,105,31,0.35); color:#4a2000;">Central Zambezian Miombo woodlands</span>
+      cover Zambia's plateau, and the
+      <span class="eco" style="background:rgba(204,173,0,0.35); color:#4a3f00;">Angolan Miombo woodlands</span>
+      extend into the southwest. Characterised by Brachystegia and Julbernardia trees that flush new red leaves before the rains, Miombo covers roughly 2.7 million km² and is shaped by annual fires. The
+      <span class="eco" style="background:rgba(229,127,51,0.4); color:#4a2000;">Angolan Mopane woodlands</span>
+      and
+      <span class="eco" style="background:rgba(255,214,0,0.35); color:#4a3f00;">Zambezian and Mopane woodlands</span>
+      form a drier counterpart dominated by the butterfly-leafed Colophospermum mopane, a critical resource for mopane worm harvesting.
+    </p>
+
+    <p class="subsection">Montane Ecosystems</p>
+    <p>
+      Africa's highlands create ecological islands. The
+      <span class="eco" style="background:rgba(0,99,0,0.35); color:#fff;">Ethiopian montane forests</span>
+      and
+      <span class="eco" style="background:rgba(217,112,214,0.35); color:#3a003a;">Ethiopian montane grasslands and woodlands</span>
+      cover the vast Ethiopian Plateau, home to endemic species like the Gelada baboon and Ethiopian wolf. The
+      <span class="eco" style="background:rgba(209,33,143,0.35); color:#fff;">Rwenzori-Virunga montane moorlands</span>
+      rise above 3,500 m in equatorial Africa with giant lobelias and groundsels, while the
+      <span class="eco" style="background:rgba(148,0,212,0.3); color:#fff;">Drakensberg alti-montane grasslands and woodlands</span>
+      crown southern Africa's Great Escarpment. The
+      <span class="eco" style="background:rgba(0,99,0,0.35); color:#fff;">East African montane forests</span>
+      across Kenya, Tanzania, and Uganda clothe volcanic peaks including Kilimanjaro's lower slopes.
+    </p>
+
+    <p class="subsection">Flooded Grasslands, Mangroves &amp; Wetlands</p>
+    <p>
+      Seasonal flooding drives unique ecologies. The
+      <span class="eco" style="background:rgba(176,237,237,0.5); color:#004040;">Inner Niger Delta flooded savanna</span>
+      in Mali swells to 20,000 km² during peak flood, supporting enormous concentrations of waterbirds and Bozo fishermen. The
+      <span class="eco" style="background:rgba(176,237,237,0.5); color:#004040;">Lake Chad flooded savanna</span>
+      once bordered one of Africa's largest lakes, now dramatically reduced.
+      <span class="eco" style="background:rgba(176,237,237,0.5); color:#004040;">Zambezian flooded grasslands</span>
+      include the Bangweulu swamps of Zambia, while the
+      <span class="eco" style="background:rgba(71,209,204,0.4); color:#003030;">Zambezian coastal flooded savanna</span>
+      fringes the Mozambican coast. Africa's five mangrove ecoregions -
+      <span class="eco" style="background:rgba(255,0,255,0.25); color:#6b006b;">Central African mangroves</span>,
+      <span class="eco" style="background:rgba(255,0,255,0.25); color:#6b006b;">East African mangroves</span>,
+      <span class="eco" style="background:rgba(255,0,255,0.25); color:#6b006b;">Guinean mangroves</span>,
+      <span class="eco" style="background:rgba(255,0,255,0.25); color:#6b006b;">Madagascar mangroves</span>, and
+      <span class="eco" style="background:rgba(255,0,255,0.25); color:#6b006b;">Southern Africa mangroves</span>
+      - protect coastlines and serve as nurseries for fisheries.
+    </p>
+
+    <p class="subsection">Mediterranean &amp; Cape Floristic Ecosystems</p>
+    <p>
+      North Africa's
+      <span class="eco" style="background:rgba(255,0,0,0.25); color:#5a0000;">Mediterranean woodlands and forests</span>
+      and
+      <span class="eco" style="background:rgba(255,161,122,0.4); color:#5a2000;">Mediterranean dry woodlands and steppe</span>
+      are remnants of once-continuous circum-Mediterranean habitat, now fragmented by millennia of human use. At the continent's southern tip, the Cape Floristic Region includes
+      <span class="eco" style="background:rgba(255,0,0,0.25); color:#5a0000;">Montane fynbos and renosterveld</span>
+      and
+      <span class="eco" style="background:rgba(255,161,122,0.4); color:#5a2000;">Lowland fynbos and renosterveld</span>,
+      a fire-adapted shrubland with the highest plant species density of any temperate region on Earth - over 9,000 species in an area smaller than Portugal.
+    </p>
+
+    <p class="subsection">Madagascar</p>
+    <p>
+      An island continent in its own right, Madagascar harbours seven ecoregions in this dataset. The
+      <span class="eco" style="background:rgba(0,204,0,0.35); color:#004d00;">Madagascar lowland forests</span>
+      on the eastern escarpment receive heavy rainfall and support most of the island's lemur species. The rain-shadow west holds
+      <span class="eco" style="background:rgba(184,135,10,0.4); color:#3a2a00;">Madagascar dry deciduous forests</span>,
+      while the extreme south is defined by the bizarre
+      <span class="eco" style="background:rgba(245,163,97,0.4); color:#4a2000;">Madagascar spiny thickets</span>,
+      a landscape of Didierea octopus trees and succulent Euphorbia. The highlands are capped by
+      <span class="eco" style="background:rgba(209,33,143,0.35); color:#fff;">Madagascar ericoid thickets</span>
+      of heath-like vegetation above 1,800 m.
+    </p>
+
+    <div class="section-header">
+      <div class="section-icon">3</div>
+      <h2>Attribute Fields</h2>
+    </div>
+
+    <table class="field-table">
+      <thead>
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="fname">ECO_NAME</td><td>String</td><td>Full ecoregion name - used as category label and for labelling</td></tr>
+        <tr><td class="fname">ECO_SYM</td><td>Real</td><td>Numeric symbol code from the original WWF classification; drives colour assignment</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Symbology note:</strong> This layer uses <strong>categorised rendering on ECO_NAME</strong>. Colours are inherited from the original ECO_SYM symbology of the global Terrestrial Ecoregions of the World dataset. Labelling is enabled with placement set to polygon interior.
+    </div>
+
+    <div class="section-header">
+      <div class="section-icon">4</div>
+      <h2>Colour Legend - Selected Ecoregions</h2>
+    </div>
+
+    <div class="legend-strip">
+      <span class="legend-chip"><span class="swatch" style="background:rgb(255,227,224)"></span>Sahara / Namib deserts</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(0,204,0)"></span>Congo lowland forests</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(204,178,0)"></span>Miombo woodlands</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(255,168,0)"></span>West Sudanian savanna</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(178,33,33)"></span>Serengeti grasslands</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(255,0,255)"></span>Mangroves</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(209,33,143)"></span>Montane moorlands</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(255,105,181)"></span>Succulent Karoo</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(255,0,0)"></span>Fynbos / Mediterranean</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(176,237,237)"></span>Flooded grasslands</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(245,163,97)"></span>Madagascar spiny thickets</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(240,229,140)"></span>Sahelian Acacia</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(148,0,212)"></span>Drakensberg montane</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(153,102,178)"></span>Highveld grasslands</span>
+      <span class="legend-chip"><span class="swatch" style="background:rgb(71,61,140)"></span>Maputaland-Pondoland</span>
+    </div>
+
+    <div class="section-header">
+      <div class="section-icon">5</div>
+      <h2>Source &amp; Citation</h2>
+    </div>
+
+    <p>
+      Olson, D. M., Dinerstein, E., Wikramanayake, E. D., et al. (2001). Terrestrial ecoregions of the world: a new map of life on Earth. <em>BioScience</em>, 51(11), 933-938. Subset filtered to African continent ecoregions (123 of 867 global polygons). Symbology adapted from the original QGIS QML style with colour preservation through ECO_SYM mapping.
+    </p>
+  </div>
+
+  <div class="layer-footer">
+    <span>Generated from Eco.csv &amp; Terrestrial_Ecoregions_of_the_World.qml</span>
+    <span>QGIS Layer Description &middot; 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
